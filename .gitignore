@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+~$*.xlsx
+*.log
+*.csv
+*.zip
+.DS_Store
+
+!articles.csv
+!lists.csv
+*.xlsx
