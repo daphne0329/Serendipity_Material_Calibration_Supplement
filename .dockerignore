@@ -1,0 +1,11 @@
+*
+!requirements.txt
+!app.py
+!store.py
+!materials.py
+!schema.sql
+!articles.csv
+!lists.csv
+!manifest.json
+!templates/
+!templates/admin.html
