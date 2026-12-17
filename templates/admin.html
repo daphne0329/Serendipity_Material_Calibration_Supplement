@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supplementary news calibration | Recruitment</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.5 system-ui,sans-serif;background:#f4f6f7;color:#152e3e;margin:0}
+main{max-width:1090px;margin:auto;padding:28px 20px 70px}
+h1{font-size:clamp(24px,4vw,36px);letter-spacing:-.03em;margin:4px 0 8px}h2{font-size:19px;margin:0 0 12px}
+a{color:#145c85}nav{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin:12px 0 22px}
+header,.stats,section,details{margin-top:18px}section,details,.stat{padding:18px;background:white;border:1px solid #d5dee4;border-radius:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(144px,1fr));gap:10px}
+.stat b{display:block;font-weight:650;font-size:26px}.stat small,small{font-size:13px;color:#425969}
+.over{overflow-x:auto}table{width:100%;font-size:14px;white-space:nowrap;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid #e6eaed;padding:8px}
+th:first-child,td:first-child{text-align:left}th{background:#edf3f7}
+.slot{display:inline-block;font:600 12px/24px monospace;text-align:center;width:22px;border-radius:3px}
+.AVAILABLE{background:#e8eef3}.COMPLETED{background:#19604f;color:white}.RESERVED{background:#ffe5ad;color:#754300}
+.PENDING{background:#e3daf7;color:#462380}summary{font-size:17px;font-weight:600;cursor:pointer}
+details table{margin-top:10px}.alert{background:#ffefd6;color:#6b4100;padding:10px 18px;border-radius:6px}
+</style>
+</head>
+<body><main>
+<header><small>{{ run }} &nbsp; / &nbsp; {{ version }} &nbsp; / &nbsp; Read only</small>
+<h1>Supplementary news calibration</h1>
+<small>Refresh for current counts. The roster tracks confirmed submissions. Use the Qualtrics export to verify individual answers.</small>
+<nav><a href="/admin">Refresh</a><a href="/admin/profiles.csv">Profiles CSV</a><a href="/admin/visits.csv">Visits CSV</a>
+<a href="/admin/articles.csv">Coverage CSV</a><a href="/admin/history.csv">Events CSV</a></nav></header>
+<div class="stats">
+{% for label,value in [('Completed',counts.get('COMPLETED',0)|string ~ ' / ' ~ capacity),('Reserved',counts.get('RESERVED',0)),
+('Pending',counts.get('PENDING',0)),('Available',available),('Article placements',placed|string ~ ' / ' ~ placements)] %}
+<div class="stat"><small>{{ label }}</small><b>{{ value }}</b></div>{% endfor %}
+</div>
+{% if late or counts.get('PENDING') %}<p class="alert">Review {{ late }} late submissions and {{ counts.get('PENDING',0) }} pending confirmations.</p>{% endif %}
+<section><h2>Reader profiles</h2>
+<div class="over"><table><thead><tr><th>Preferred → Rarely read</th><th>Done</th><th>Held</th><th>Pending</th><th>Free</th><th>Slots</th></tr></thead>
+<tbody>{% for r in profiles %}<tr><td>{{ r.preferred }} → {{ r.rarely_read }}</td><td>{{ r.completed }}/{{ r.slots|length }}</td><td>{{ r.reserved }}</td>
+<td>{{ r.pending }}</td><td>{{ r.free }}</td><td>{% for state in r.slots %}<span title="{{ state }}" class="slot {{ state }}">{{ state[0] }}</span> {% endfor %}</td></tr>{% endfor %}</tbody></table></div>
+<p><small>A available · R reserved · P pending · C completed</small></p>
+<small>At this service only: {{ counts.get('QUOTA_FULL',0) }} full or outside target profiles, {{ counts.get('NO_RARE',0) }} no rare topic, {{ counts.get('RELEASED',0) }} released, {{ counts.get('EXPIRED',0) }} expired, {{ counts.get('INVALIDATED',0) }} invalidated. Count exits before allocation in Qualtrics.</small></section>
+<details><summary>Article coverage · {{ articles|length }} articles</summary><div class="over"><table><thead>
+<tr><th>Profile</th><th>Article ID</th><th>Code</th><th>Completed</th><th>Target</th><th>Needed</th></tr></thead>
+<tbody>{% for a in articles %}<tr><td>{{ a.profile }}</td><td>{{ a.article_id }}</td><td>{{ a.code }}</td>
+<td>{{ a.completed }}</td><td>{{ a.target }}</td><td>{{ a.remaining }}</td></tr>{% endfor %}</tbody></table></div></details>
+<details><summary>Visit log · {{ visits|length }} entries</summary><div class="over"><table><thead>
+<tr><th>Assignment ID</th><th>Profile</th><th>Slot</th><th>State</th><th>Created UTC</th><th>Late notice</th></tr></thead>
+<tbody>{% for v in visits %}<tr><td>{{ v.assignment }}</td><td>{{ v.profile or '—' }}</td><td>{{ v.slot or '—' }}</td><td>{{ v.state }}</td>
+<td>{{ v.created_at.strftime('%Y-%m-%d %H:%M') }}</td><td>{{ 'Yes' if v.late_at else '—' }}</td></tr>{% endfor %}</tbody></table></div></details>
+</main></body></html>

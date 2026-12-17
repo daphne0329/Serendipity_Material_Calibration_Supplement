@@ -1,0 +1,55 @@
+Direction	Field	Type	Source or use
+assign request	preferred	String	Embedded data preferred. A = cross topic. ${e://Field/preferred}
+assign request	rarely_read	String	Embedded data rarely_read. B = primary topic. ${e://Field/rarely_read}
+assign request	PROLIFIC_PID	String	Prolific person ID for run-wide deduplication. ${e://Field/PROLIFIC_PID}
+assign request	STUDY_ID	String	Prolific study ID in the live allowlist. ${e://Field/STUDY_ID}
+assign request	SESSION_ID	String	Prolific submission ID. ${e://Field/SESSION_ID}
+assign request	ResponseID	String	Built-in Qualtrics response ID. ${e://Field/ResponseID}
+assign response	Allocation_Status	String	ASSIGNED, QUOTA_FULL, DUPLICATE, NO_RARE or ERROR. SAMPLE is fixture only.
+assign response	Assignment_ID	String	Unique allocation UUID. Preserve as text.
+assign response	Profile_ID	String	Preferred initial followed by rarely read initial.
+assign response	Slot_ID	String	01 to the configured profile capacity. Keep the leading zero.
+assign response	Expires_UTC	String	Reservation expiry in UTC.
+assign response	Material_Version	String	Frozen release MC_SUPP_v1.
+assign response	Returned_Count	Number	Six article positions on successful allocation.
+assign response	Error_Code	String	Empty on success. A failure must stop entry.
+assign response	Read_01_ID	String	Original article ID. ${e://Field/Read_01_ID}
+assign response	__js_Read_01_Title	String	Display headline. ${e://Field/__js_Read_01_Title}
+assign response	__js_Read_01_Date	String	Publication date from the frozen catalog, ISO format. ${e://Field/__js_Read_01_Date}
+assign response	__js_Read_01_Topic	String	Primary topic B. ${e://Field/__js_Read_01_Topic}
+assign response	__js_Read_01_Text	String	Article body. ${e://Field/__js_Read_01_Text}
+assign response	__js_Read_01_Author	String	Simulated byline, fixed by position. ${e://Field/__js_Read_01_Author}
+assign response	Read_02_ID	String	Original article ID. ${e://Field/Read_02_ID}
+assign response	__js_Read_02_Title	String	Display headline. ${e://Field/__js_Read_02_Title}
+assign response	__js_Read_02_Date	String	Publication date from the frozen catalog, ISO format. ${e://Field/__js_Read_02_Date}
+assign response	__js_Read_02_Topic	String	Primary topic B. ${e://Field/__js_Read_02_Topic}
+assign response	__js_Read_02_Text	String	Article body. ${e://Field/__js_Read_02_Text}
+assign response	__js_Read_02_Author	String	Simulated byline, fixed by position. ${e://Field/__js_Read_02_Author}
+assign response	Read_03_ID	String	Original article ID. ${e://Field/Read_03_ID}
+assign response	__js_Read_03_Title	String	Display headline. ${e://Field/__js_Read_03_Title}
+assign response	__js_Read_03_Date	String	Publication date from the frozen catalog, ISO format. ${e://Field/__js_Read_03_Date}
+assign response	__js_Read_03_Topic	String	Primary topic B. ${e://Field/__js_Read_03_Topic}
+assign response	__js_Read_03_Text	String	Article body. ${e://Field/__js_Read_03_Text}
+assign response	__js_Read_03_Author	String	Simulated byline, fixed by position. ${e://Field/__js_Read_03_Author}
+assign response	Read_04_ID	String	Original article ID. ${e://Field/Read_04_ID}
+assign response	__js_Read_04_Title	String	Display headline. ${e://Field/__js_Read_04_Title}
+assign response	__js_Read_04_Date	String	Publication date from the frozen catalog, ISO format. ${e://Field/__js_Read_04_Date}
+assign response	__js_Read_04_Topic	String	Primary topic B. ${e://Field/__js_Read_04_Topic}
+assign response	__js_Read_04_Text	String	Article body. ${e://Field/__js_Read_04_Text}
+assign response	__js_Read_04_Author	String	Simulated byline, fixed by position. ${e://Field/__js_Read_04_Author}
+assign response	Read_05_ID	String	Original article ID. ${e://Field/Read_05_ID}
+assign response	__js_Read_05_Title	String	Display headline. ${e://Field/__js_Read_05_Title}
+assign response	__js_Read_05_Date	String	Publication date from the frozen catalog, ISO format. ${e://Field/__js_Read_05_Date}
+assign response	__js_Read_05_Topic	String	Primary topic B. ${e://Field/__js_Read_05_Topic}
+assign response	__js_Read_05_Text	String	Article body. ${e://Field/__js_Read_05_Text}
+assign response	__js_Read_05_Author	String	Simulated byline, fixed by position. ${e://Field/__js_Read_05_Author}
+assign response	Read_06_ID	String	Original article ID. ${e://Field/Read_06_ID}
+assign response	__js_Read_06_Title	String	Display headline. ${e://Field/__js_Read_06_Title}
+assign response	__js_Read_06_Date	String	Publication date from the frozen catalog, ISO format. ${e://Field/__js_Read_06_Date}
+assign response	__js_Read_06_Topic	String	Primary topic B. ${e://Field/__js_Read_06_Topic}
+assign response	__js_Read_06_Text	String	Article body. ${e://Field/__js_Read_06_Text}
+assign response	__js_Read_06_Author	String	Simulated byline, fixed by position. ${e://Field/__js_Read_06_Author}
+complete request	Assignment_ID	String	From /assign
+complete request	ResponseID	String	Qualtrics response ID
+complete request	Main_Done	String	1 only after the six rated pages
+complete response	Completion_Status	String	COMPLETED or REVIEW_REQUIRED. Inspect non-2xx errors.
